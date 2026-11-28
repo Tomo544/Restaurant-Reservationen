@@ -236,6 +236,8 @@ function restaurantsFiltern() {
         const kuechePasst = kuecheFilter.value === "" || karte.dataset.kueche === kuecheFilter.value;
         karte.hidden = !(ortPasst && kuechePasst && vegiPasst);
     }
+    const sichtbareKarte =restaurantListe.querySelector(".restaurant:not([hidden])");
+    document.querySelector("#filter-hinweis").hidden = sichtbareKarte !== null;
 }
 
 ortFilter.addEventListener("change", restaurantsFiltern);
