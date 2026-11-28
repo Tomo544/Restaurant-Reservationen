@@ -52,7 +52,135 @@ const restaurants = [
         hatVegiGerichte: true,
         bild: "bilder/mumbai-kueche.png",
         bildAlt: "Gastraum des Restaurants Mumbai Küche"
+    },
+    {
+        id: 7,
+        name: "Seoul Tisch",
+        ort: "Kriens",
+        kueche: "Koreanisch",
+        hatVegiGerichte: true,
+        bild: "bilder/seoul-tisch.png",
+        bildAlt: "Gastraum des Restaurants Seoul Tisch"
+    },
+    {
+        id: 8,
+        name: "Saigon Gasse",
+        ort: "Baar",
+        kueche: "Vietnamesisch",
+        hatVegiGerichte: true,
+        bild: "bilder/saigon-gasse.png",
+        bildAlt: "Gastraum des Restaurants Saigon Gasse"
+    },
+    {
+         id: 9,
+        name: "Casa Milpa",
+        ort: "Zug",
+        kueche: "Mexikanisch",
+        hatVegiGerichte: true,
+        bild: "bilder/casa-milpa.png",
+        bildAlt: "Gastraum des Restaurants Casa Milpa"
+    },
+    {
+        id: 10,
+        name: "Alpenstube",
+        ort: "Stans",
+        kueche: "Schweizerisch",
+        hatVegiGerichte: true,
+        bild: "bilder/alpenstube.png",
+        bildAlt: "Gastraum der Alpenstube"
+    },
+    {
+        id: 11,
+        name: "Beirut am Platz",
+        ort: "Luzern",
+        kueche: "Libanesisch",
+        hatVegiGerichte: true,
+        bild: "bilder/beirut-am-platz.png",
+        bildAlt: "Gastraum des Restaurants Beirut am Platz"
+    },
+    {
+        id: 12,
+        name: "Trattoria Limone",
+        ort: "Cham",
+        kueche: "Italienisch",
+        hatVegiGerichte: true,
+        bild: "bilder/trattoria-limone.png",
+        bildAlt: "Gastraum der Trattoria Limone"
+    },
+    {
+         id: 13,
+        name: "Brasserie du Marché",
+        ort: "Sursee",
+        kueche: "Französisch",
+        hatVegiGerichte: true,
+        bild: "bilder/brasserie-du-marche.png",
+        bildAlt: "Gastraum der Brasserie du Marché"
+    },
+    {
+        id: 14,
+        name: "Feuer & Glut",
+        ort: "Kriens",
+        kueche: "Grill",
+        hatVegiGerichte: false,
+        bild: "bilder/feuer-und-glut.png",
+        bildAlt: "Gastraum des Grillrestaurants Feuer & Glut"
+    },
+    {
+        id: 15,
+        name: "Ramen am Gleis",
+        ort: "Rotkreuz",
+        kueche: "Japanisch",
+        hatVegiGerichte: true,
+        bild: "bilder/ramen-am-gleis.png",
+        bildAlt: "Gastraum des Restaurants Ramen am Gleis"
+    },
+    {
+        id: 16,
+        name: "Taverna Elia",
+        ort: "Küssnacht",
+        kueche: "Griechisch",
+        hatVegiGerichte: true,
+        bild: "bilder/taverna-elia.png",
+        bildAlt: "Gastraum der Taverna Elia"
+    },
+    {
+        id: 17,
+        name: "Chili & Wok",
+        ort: "Emmen",
+        kueche: "Chinesisch",
+        hatVegiGerichte: true,
+        bild: "bilder/chili-und-wok.png",
+        bildAlt: "Gastraum des Restaurants Chili & Wok"
+    },
+    {
+        id: 18,
+        name: "Tapas am See",
+        ort: "Cham",
+        kueche: "Spanisch",
+        hatVegiGerichte: true,
+        bild: "bilder/tapas-am-see.png",
+        bildAlt: "Gastraum des Restaurants Tapas am See"
+    },
+    {
+        id: 19,
+        name: "Landbeiz zur Linde",
+        ort: "Sempach",
+        kueche: "Schweizerisch",
+        hatVegiGerichte: false,
+        bild: "bilder/landbeiz-zur-linde.png",
+        bildAlt: "Gastraum der Landbeiz zur Linde"
+    },
+    {
+        id: 20,
+        name: "Masala Hof",
+        ort: "Baar",
+        kueche: "Indisch",
+        hatVegiGerichte: true,
+        bild: "bilder/masala-hof.png",
+        bildAlt: "Gastraum des Restaurants Masala Hof"
     }
+    
+
 ];
 
 const restaurantListe = document.querySelector(".restaurant-liste");
