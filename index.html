@@ -9,21 +9,28 @@
 </head>
 <body>
     <main>
-        <h1>Restaurants entdecken</h1>
+        <h1 class="seitentitel">Restaurants <em>entdecken</em></h1>
 
-        <label class="filter">
-            <input type="checkbox" id="vegi-filter">
-            Nur Restaurants mit vegetarischen Gerichten
-        </label>
+        <div class="filterleiste">
+            <label class="filter-feld" for="ort-filter">
+                Ort
+                <select id="ort-filter">
+                    <option value="">Alle Orte</option>
+                </select>
+            </label>
 
-        <label for="ort-filter">Ort</label>
-        <select id="ort-filter">
-            <option value="">Alle Orte</option>
-        </select>
-        <label for="kueche-filter">Küche</label>
-        <select id="kueche-filter">
-            <option value="">Alle Küchen</option>
-        </select>
+            <label class="filter-feld" for="kueche-filter">
+                Küche
+                <select id="kueche-filter">
+                    <option value="">Alle Küchen</option>
+                </select>
+            </label>
+
+            <label class="filter-vegi">
+                <input type="checkbox" id="vegi-filter">
+                Vegetarische Gerichte verfügbar
+            </label>
+        </div>
 
 
         <section class="restaurant-liste" aria-label="Restaurantliste"></section>
