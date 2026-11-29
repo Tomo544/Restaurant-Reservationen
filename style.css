@@ -76,3 +76,44 @@ main{
 .anfrage-button:hover{
     background-color: #385344;
 }
+
+#anfrage-bereich {
+    box-sizing: border-box;
+    max-width: 38rem;
+    margin: 2rem auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    background-color: white;
+    border: 1px solid #d4ded6;
+    border-radius: 1rem;
+}
+
+#anfrage-bereich h2 {
+    margin-top: 0;
+}
+
+#anfrage-formular label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+}
+
+#anfrage-formular input:not([type="hidden"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid #87988c;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-weight: 400;
+}
+
+#anfrage-formular button[type="submit"] {
+    padding: 0.7rem 1rem;
+    background-color: #243b2f;
+    color: white;
+    border: 0;
+    border-radius: 0.5rem;
+    font: inherit;
+    cursor: pointer;
+}
