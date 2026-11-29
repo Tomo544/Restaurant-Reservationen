@@ -253,6 +253,7 @@ for(const button of anfrageButtons){
     button.addEventListener("click", function(){
         const karte = button.closest(".restaurant");
         document.querySelector("#restaurant-id").value = karte.dataset.id;
+        vorschauLeeren();
         const restaurantName = karte.querySelector("h2").textContent;
 
         anfrageTitel.textContent = "Tisch anfragen bei " + restaurantName;
@@ -262,6 +263,11 @@ for(const button of anfrageButtons){
 }
 
 const anfrageFormular = document.querySelector("#anfrage-formular");
+function vorschauLeeren() {
+    document.querySelector("#anfrage-vorschau").textContent = "";
+}
+
+anfrageFormular.addEventListener("input", vorschauLeeren);
 
 anfrageFormular.addEventListener("submit", function(event){
     event.preventDefault();
@@ -270,5 +276,11 @@ anfrageFormular.addEventListener("submit", function(event){
     anfrage.restaurantId = Number(anfrage.restaurantId);
     anfrage.anzahlGaeste = Number(anfrage.anzahlGaeste);
     console.table(anfrage);
-    alert("Die Pflichfelder sind ausgefüllt. Dies ist ein Test - deine Anfrage wurde noch nicht versendet.");
+    const restaurant = restaurants.find(eintrag => eintrag.id === anfrage.restaurantId);
+    const [jahr, monat, tag] = anfrage.datum.split("-");
+    const gaesteText = anfrage.anzahlGaeste === 1 ? "1 Gast" : `${anfrage.anzahlGaeste} Gäste`;
+
+    document.querySelector("#anfrage-vorschau").textContent =
+        `${restaurant.name} · ${tag}.${monat}.${jahr} um ${anfrage.uhrzeit} Uhr · ${gaesteText}. ` +
+        "Deine Angaben sind geprüft. Die Anfrage wurde noch nicht versendet.";
 });
