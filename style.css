@@ -117,3 +117,84 @@ main{
     font: inherit;
     cursor: pointer;
 }
+
+body {
+    background-color: #f4ede2;
+    color: #24382e;
+}
+
+.seitentitel {
+    margin: 0 0 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #cbbfae;
+    color: #203e31;
+    font-family: "DM Serif Text", Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.seitentitel em {
+    color: #914b35;
+}
+
+.restaurant {
+    background-color: #fffdf9;
+    border-color: #d9cebf;
+    box-shadow: 0 4px 16px rgb(66 48 27 / 6%);
+}
+
+.restaurant h2 {
+    margin: 0.85rem 0 0.35rem;
+    color: #203e31;
+    font-family: "DM Serif Text", Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.restaurant .ort-kueche {
+    margin: 0 0 0.85rem;
+    color: #505d53;
+}
+
+.restaurant .vegi-hinweis {
+    margin: 0 0 0.85rem;
+    color: #365b40;
+}
+
+.filterleiste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: #fffaf2;
+    border: 1px solid #d9cebf;
+    border-radius: 0.75rem;
+}
+
+.filter-feld,
+.filter-vegi {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-feld select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #b8ad9d;
+    border-radius: 0.4rem;
+    background-color: #fffdf9;
+    color: #24382e;
+    font: inherit;
+}
+
+.filter-vegi input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #203e31;
+}
