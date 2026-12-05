@@ -1,0 +1,321 @@
+
+/* ========================================
+   ALLGEMEINES DASHBOARD
+======================================== */
+
+.admin-page {
+  min-height: 100vh;
+  padding: 40px 5%;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   KOPFBEREICH
+======================================== */
+
+.admin-header {
+  background: #ffffff;
+  padding: 28px 30px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-header h1 {
+  margin: 0 0 8px;
+  color: #172c4a;
+  font-size: 28px;
+}
+
+.admin-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.admin-header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.refresh-button,
+.logout-button,
+.delete-button {
+  padding: 11px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Aktualisieren */
+
+.refresh-button {
+  background: #e8eff8;
+  color: #233b5d;
+  border: 1px solid #d5dfed;
+}
+
+.refresh-button:hover {
+  background: #d5e3f5;
+}
+
+/* Abmelden */
+
+.logout-button {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.logout-button:hover {
+  background: #fee2e2;
+}
+
+/* Löschen */
+
+.delete-button {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.delete-button:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ========================================
+   DASHBOARD-KENNZAHLEN
+======================================== */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 23px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #64748b;
+}
+
+.stat-card:nth-child(1) {
+  border-left-color: #3b82f6;
+}
+
+.stat-card:nth-child(2) {
+  border-left-color: #f59e0b;
+}
+
+.stat-card:nth-child(3) {
+  border-left-color: #16a34a;
+}
+
+.stat-card h3 {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #172c4a;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ========================================
+   TISCHANFRAGEN-BEREICH
+======================================== */
+
+.reservation-section {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  margin-top: 25px;
+}
+
+.reservation-section h2 {
+  margin: 0 0 22px;
+  color: #172c4a;
+  font-size: 21px;
+}
+
+/* ========================================
+   TABELLE
+======================================== */
+
+.reservation-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 9px;
+}
+
+.reservation-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+/* Tabellenkopf */
+
+.reservation-table thead th {
+  background: #e8eff8;
+  color: #233b5d;
+  padding: 16px 13px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid #d5dfed;
+  white-space: nowrap;
+}
+
+/* Erste und letzte Ecke abrunden */
+
+.reservation-table thead th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.reservation-table thead th:last-child {
+  border-top-right-radius: 8px;
+}
+
+/* Tabellenzellen */
+
+.reservation-table tbody td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+  background: #ffffff;
+}
+
+/* Abwechselnde Zeilenfarben */
+
+.reservation-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* Hover-Effekt */
+
+.reservation-table tbody tr:hover td {
+  background: #edf4fc;
+}
+
+/* ========================================
+   STATUS-AUSWAHL
+======================================== */
+
+.reservation-table select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.reservation-table select:hover {
+  border-color: #64748b;
+}
+
+.reservation-table select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* ========================================
+   MELDUNGEN
+======================================== */
+
+.admin-message {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.admin-empty {
+  background: #ffffff;
+  color: #64748b;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 800px) {
+  .admin-page {
+    padding: 25px 3%;
+  }
+
+  .admin-stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card p {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    padding: 18px 12px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .admin-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-header-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-section {
+    padding: 16px;
+  }
+}

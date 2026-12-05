@@ -1,0 +1,19 @@
+# Restaurant-Reservationen – Demo-Zugangsdaten
+
+## 1. Bistro am See
+
+- **Restaurant-ID:** 1
+- **Login / E-Mail:** bistro@example.ch
+- **Passwort:** testtest
+
+## 2. Grillstube
+
+- **Restaurant-ID:** 2
+- **Login / E-Mail:** grillstube@example.ch
+- **Passwort:** testtest
+
+## Login-Adresse
+
+http://localhost:5500/login.html
+
+**Hinweis:** Diese Zugangsdaten sind ausschliesslich für die lokale Projektdemo bestimmt.
