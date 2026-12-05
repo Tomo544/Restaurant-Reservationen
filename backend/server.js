@@ -3,6 +3,7 @@ const cors = require("cors");
 const pool = require("./db");
 const bcrypt = require("bcryptjs");
 const session = require("express-session");
+const PgSession = require("connect-pg-simple")(session);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,18 +25,18 @@ app.use(cors({
 // JSON-Daten aus Anfragen lesen
 app.use(express.json());
 
+
 // Sessions verwalten
-// Sessions verwalten
-console.log("NODE_ENV beim Start:", process.env.NODE_ENV);
-console.log(
-    "Session SameSite:",
-    process.env.NODE_ENV === "production" ? "none" : "lax"
-);
 if (process.env.NODE_ENV === "production") {
     app.set("trust proxy", 1);
 }
 
 app.use(session({
+    store: new PgSession({
+        pool: pool,
+        tableName: "user_sessions",
+        createTableIfMissing: true
+    }),
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
