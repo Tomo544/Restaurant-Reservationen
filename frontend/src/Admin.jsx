@@ -22,7 +22,7 @@ const anzahlBestaetigt = reservierungen.filter(
 async function abmelden() {
   try {
     const response = await fetch(
-      'http://localhost:3000/api/logout',
+      'https://restaurant-reservationen.onrender.com/api/logout',
       {
         method: 'POST',
         credentials: 'include'
@@ -47,7 +47,7 @@ async function abmelden() {
       setFehler('')
 
       const response = await fetch(
-        'http://localhost:3000/api/reservations',
+        'https://restaurant-reservationen.onrender.com/api/reservations',
         {
           credentials: 'include'
         }
@@ -78,7 +78,7 @@ async function abmelden() {
   async function statusAendern(id, neuerStatus) {
     try {
       const response = await fetch(
-        `http://localhost:3000/api/reservations/${id}/status`,
+        `https://restaurant-reservationen.onrender.com/api/reservations/${id}/status`,
         {
           method: 'PUT',
           headers: {
@@ -113,7 +113,7 @@ async function abmelden() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/reservations/${id}`,
+        `https://restaurant-reservationen.onrender.com/api/reservations/${id}`,
         {
           method: 'DELETE',
           credentials: 'include'

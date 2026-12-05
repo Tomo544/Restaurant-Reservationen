@@ -30,7 +30,7 @@ function Startseite() {
     async function restaurantsLaden() {
       try {
         const response = await fetch(
-          'http://localhost:3000/api/restaurants'
+          'https://restaurant-reservationen.onrender.com/api/restaurants'
         )
 
         if (!response.ok) {
@@ -82,7 +82,7 @@ function Startseite() {
 
     try {
       const response = await fetch(
-        'http://localhost:3000/api/reservations',
+        'https://restaurant-reservationen.onrender.com/api/reservations',
         {
           method: 'POST',
           headers: {
