@@ -290,3 +290,80 @@
     text-align: left;
   }
 }
+/* Restaurantfilter */
+.restaurant-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  background-color: #fffaf2;
+  border: 1px solid #ded5c8;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(50, 40, 30, 0.04);
+}
+
+/* Ort und Küche */
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #344b3d;
+  font-size: 16px;
+}
+
+.filter-field select {
+  padding: 11px 14px;
+  min-width: 145px;
+  border: 1px solid #cfc5b6;
+  border-radius: 9px;
+  background-color: #ffffff;
+  color: #344b3d;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Vegetarisch-Checkbox */
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #344b3d;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.filter-checkbox input {
+  width: 19px;
+  height: 19px;
+  accent-color: #31533e;
+  cursor: pointer;
+}
+
+/* Keine Suchergebnisse */
+.no-results {
+  padding: 24px;
+  color: #765b4b;
+  text-align: center;
+  background-color: #fffaf2;
+  border-radius: 12px;
+}
+
+/* Mobile Darstellung */
+@media (max-width: 700px) {
+  .restaurant-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .filter-field {
+    justify-content: space-between;
+  }
+
+  .filter-field select {
+    flex: 1;
+    max-width: 65%;
+  }
+}

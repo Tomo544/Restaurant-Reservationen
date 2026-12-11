@@ -25,6 +25,33 @@ function Startseite() {
 
   const [absenden, setAbsenden] = useState(false)
   const [reservierungsFehler, setReservierungsFehler] = useState('')
+  // Restaurantfilter
+const [ortFilter, setOrtFilter] = useState('')
+const [kuecheFilter, setKuecheFilter] = useState('')
+const [nurVegetarisch, setNurVegetarisch] = useState(false)
+
+// Orte und Küchen dynamisch aus den Restaurants ermitteln
+const ortOptionen = [...new Set(
+  restaurants.map((r) => r.ort).filter(Boolean)
+)].sort((a, b) => a.localeCompare(b, 'de-CH'))
+
+const kuechenOptionen = [...new Set(
+  restaurants.map((r) => r.kueche).filter(Boolean)
+)].sort((a, b) => a.localeCompare(b, 'de-CH'))
+
+// Restaurants anhand der Filter auswählen
+const gefilterteRestaurants = restaurants.filter((restaurant) => {
+  const ortPasst =
+    !ortFilter || restaurant.ort === ortFilter
+
+  const kuechePasst =
+    !kuecheFilter || restaurant.kueche === kuecheFilter
+
+  const vegetarischPasst =
+    !nurVegetarisch || restaurant.hat_vegi_gerichte === true
+
+  return ortPasst && kuechePasst && vegetarischPasst
+})
 
   useEffect(() => {
     async function restaurantsLaden() {
@@ -195,15 +222,65 @@ setBestaetigung({
 
         <section id="restaurants" className="restaurants">
           <h2>Unsere Restaurants</h2>
+          {/* Restaurantfilter */}
+<div className="restaurant-filters">
+
+  <label className="filter-field">
+    Ort
+    <select
+      value={ortFilter}
+      onChange={(event) => setOrtFilter(event.target.value)}
+    >
+      <option value="">Alle Orte</option>
+
+      {ortOptionen.map((ort) => (
+        <option key={ort} value={ort}>
+          {ort}
+        </option>
+      ))}
+    </select>
+  </label>
+
+  <label className="filter-field">
+    Küche
+    <select
+      value={kuecheFilter}
+      onChange={(event) => setKuecheFilter(event.target.value)}
+    >
+      <option value="">Alle Küchen</option>
+
+      {kuechenOptionen.map((kueche) => (
+        <option key={kueche} value={kueche}>
+          {kueche}
+        </option>
+      ))}
+    </select>
+  </label>
+
+  <label className="filter-checkbox">
+    <input
+      type="checkbox"
+      checked={nurVegetarisch}
+      onChange={(event) => setNurVegetarisch(event.target.checked)}
+    />
+    Vegetarische Gerichte verfügbar
+  </label>
+
+</div>
 
           {laden && <p>Restaurants werden geladen ...</p>}
 
           {fehler && <p className="error">{fehler}</p>}
+          {!laden && !fehler && gefilterteRestaurants.length === 0 && (
+  <p className="no-results">
+    Keine Restaurants für diese Filter gefunden.
+  </p>
+)}
 
           {!laden && !fehler && (
             <div className="restaurant-list">
 
-              {restaurants.map((restaurant) => (
+              {gefilterteRestaurants.map((restaurant) => (
                 <article
                   className="restaurant-card"
                   key={restaurant.id}
