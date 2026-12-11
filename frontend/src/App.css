@@ -36,10 +36,52 @@
 }
 
 /* Hauptbereich */
+/* Hero-Bereich mit Restaurant-Hintergrundbild */
 .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 570px;
+  padding: 90px 24px;
+
+  margin: 16px;
+  border-radius: 14px;
+
   text-align: center;
-  padding: 110px 20px;
-  background: linear-gradient(135deg, #f7eee5, #f5d9c2);
+  color: white;
+
+  background:
+    linear-gradient(
+      rgba(20, 17, 13, 0.48),
+      rgba(20, 17, 13, 0.55)
+    ),
+    url('/bilder/hero-restaurant.webp');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Hero-Überschrift */
+.hero h2 {
+  color: white;
+  font-size: 48px;
+  margin-bottom: 20px;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Untertitel */
+.hero p {
+  color: white;
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .hero h2 {
@@ -366,4 +408,260 @@
     flex: 1;
     max-width: 65%;
   }
+}
+/* Suchbereich im Hero */
+.hero-search {
+  position: relative;
+  z-index: 10;
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+/* Suchfeld */
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 68px;
+  padding: 0 24px;
+
+  background: white;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+.search-icon {
+  color: #344b3d;
+  font-size: 25px;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 17px;
+  color: #344b3d;
+}
+
+/* Automatische Suchvorschläge */
+.search-suggestions {
+  position: absolute;
+  top: 75px;
+  left: 0;
+  right: 0;
+
+  background: white;
+  border: 1px solid #e5dccf;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+
+  overflow: hidden;
+  text-align: left;
+}
+
+.search-suggestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px 22px;
+
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: white;
+  color: #344b3d;
+  cursor: pointer;
+}
+
+.search-suggestion:hover {
+  background: #fff5e9;
+}
+
+.search-suggestion span {
+  color: #777;
+}
+
+/* Filter unter dem Suchfeld */
+.hero-filter-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hero-filter-row .filter-field,
+.hero-filter-row .filter-checkbox {
+  padding: 13px 18px;
+  background: white;
+  border-radius: 30px;
+  color: #344b3d;
+}
+
+/* Suchbutton */
+.hero-search-button {
+  padding: 15px 30px;
+  background: #c66b35;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero-search-button:hover {
+  background: #a95024;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .hero {
+    min-height: 500px;
+    padding: 65px 18px;
+    margin: 10px;
+  }
+
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-filter-row .filter-field,
+  .hero-filter-row .filter-checkbox {
+    justify-content: space-between;
+  }
+
+  .hero-search-button {
+    width: 100%;
+  }
+}
+/* Hero-Untertitel */
+.hero > p {
+  color: #ffffff;
+}
+/* Filter mit Icons */
+.hero-filter-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 17px;
+  min-height: 50px;
+
+  background: #ffffff;
+  border-radius: 30px;
+  color: #344b3d;
+}
+
+.hero-filter-control svg {
+  flex-shrink: 0;
+  color: #344b3d;
+}
+
+.hero-filter-control select {
+  min-width: 120px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344b3d;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Vegetarischer Filter */
+.hero-filter-vegetarian {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 17px;
+  min-height: 50px;
+
+  background: #ffffff;
+  border-radius: 30px;
+  color: #344b3d;
+  cursor: pointer;
+}
+
+.hero-filter-vegetarian input {
+  width: 18px;
+  height: 18px;
+  accent-color: #344b3d;
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .hero-filter-control,
+  .hero-filter-vegetarian {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-filter-control select {
+    flex: 1;
+  }
+}
+/* Meldung bei keinen Suchvorschlägen */
+.hero .search-suggestions > p {
+  margin: 0;
+  padding: 15px 20px;
+
+  color: #222222;
+  background: #ffffff;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: left;
+  text-shadow: none;
+}
+
+/* Meldung bei keinen Suchergebnissen */
+.no-results {
+  margin: 24px 0;
+  padding: 0;
+
+  color: #222222;
+  background: transparent;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: center;
+  text-shadow: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+/* Anklickbare Restaurantnamen */
+.restaurant-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.restaurant-title-link:hover {
+  color: #a95024;
+  text-decoration: underline;
+}
+/* Gesamtes Datums- und Uhrzeitfeld anklickbar */
+.reservation-form input[type="date"],
+.reservation-form input[type="time"] {
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
 }

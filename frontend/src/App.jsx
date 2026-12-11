@@ -1,12 +1,22 @@
 
 import { useEffect, useState, useRef } from 'react'
-import { Routes, Route, Link } from 'react-router-dom'
+import {
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate
+} from 'react-router-dom'
+import RestaurantDetail from './RestaurantDetail.jsx'
+import { getRestaurantSlug } from './restaurantUtils.js'
 import Login from './Login.jsx'
 import Admin from './Admin.jsx'
 import './App.css'
 import About from './about.jsx'
 
 function Startseite() {
+  const location = useLocation()
+const navigate = useNavigate()
   const [restaurants, setRestaurants] = useState([])
   const [laden, setLaden] = useState(true)
   const [fehler, setFehler] = useState('')
@@ -15,6 +25,9 @@ function Startseite() {
   const [bestaetigung, setBestaetigung] = useState(null)
 
   const reservationRef = useRef(null)
+  // Referenzen für Datum- und Uhrzeitpicker
+const datumInputRef = useRef(null)
+const uhrzeitInputRef = useRef(null)
 
   const [formular, setFormular] = useState({
     datum: '',
@@ -30,6 +43,9 @@ function Startseite() {
 const [ortFilter, setOrtFilter] = useState('')
 const [kuecheFilter, setKuecheFilter] = useState('')
 const [nurVegetarisch, setNurVegetarisch] = useState(false)
+// Restaurant-Suche
+const [suchtext, setSuchtext] = useState('')
+const [vorschlaegeAnzeigen, setVorschlaegeAnzeigen] = useState(false)
 
 // Orte und Küchen dynamisch aus den Restaurants ermitteln
 const ortOptionen = [...new Set(
@@ -40,8 +56,23 @@ const kuechenOptionen = [...new Set(
   restaurants.map((r) => r.kueche).filter(Boolean)
 )].sort((a, b) => a.localeCompare(b, 'de-CH'))
 
-// Restaurants anhand der Filter auswählen
+// Suchvorschläge während der Eingabe
+const suchVorschlaege = suchtext.trim()
+  ? restaurants.filter((restaurant) =>
+      `${restaurant.name ?? ''} ${restaurant.ort ?? ''}`
+        .toLowerCase()
+        .includes(suchtext.trim().toLowerCase())
+    ).slice(0, 6)
+  : []
+
+// Restaurants anhand von Suche und Filtern auswählen
 const gefilterteRestaurants = restaurants.filter((restaurant) => {
+  const suchtextPasst =
+    !suchtext.trim() ||
+    `${restaurant.name ?? ''} ${restaurant.ort ?? ''}`
+      .toLowerCase()
+      .includes(suchtext.trim().toLowerCase())
+
   const ortPasst =
     !ortFilter || restaurant.ort === ortFilter
 
@@ -51,7 +82,7 @@ const gefilterteRestaurants = restaurants.filter((restaurant) => {
   const vegetarischPasst =
     !nurVegetarisch || restaurant.hat_vegi_gerichte === true
 
-  return ortPasst && kuechePasst && vegetarischPasst
+  return suchtextPasst && ortPasst && kuechePasst && vegetarischPasst
 })
 
   useEffect(() => {
@@ -80,6 +111,22 @@ const gefilterteRestaurants = restaurants.filter((restaurant) => {
     restaurantsLaden()
   }, [])
 
+  // Datum- oder Uhrzeitpicker öffnen
+function pickerOeffnen(inputRef) {
+  const input = inputRef.current
+
+  if (!input) return
+
+  try {
+    if (typeof input.showPicker === 'function') {
+      input.showPicker()
+    } else {
+      input.focus()
+    }
+  } catch (error) {
+    input.focus()
+  }
+}
   function formularAendern(event) {
     const { name, value } = event.target
 
@@ -101,6 +148,27 @@ const gefilterteRestaurants = restaurants.filter((restaurant) => {
       })
     }, 100)
   }
+  // Restaurantauswahl von der Detailseite übernehmen
+useEffect(() => {
+  const restaurantId = location.state?.restaurantId
+
+  if (!restaurantId || restaurants.length === 0) {
+    return
+  }
+
+  const ausgewaehlt = restaurants.find(
+    (r) => String(r.id) === String(restaurantId)
+  )
+
+  if (ausgewaehlt) {
+    restaurantAuswaehlen(ausgewaehlt)
+
+    navigate('/', {
+      replace: true,
+      state: null
+    })
+  }
+}, [location.state, restaurants, navigate])
 
   async function reservierungAbsenden(event) {
     event.preventDefault()
@@ -216,19 +284,75 @@ setBestaetigung({
             deine Tischanfrage einfach online.
           </p>
 
-          <a href="#restaurants" className="main-button">
-            Restaurants entdecken
-          </a>
-        </section>
+         {/* Restaurant-Suche */}
+<div className="hero-search">
 
-        <section id="restaurants" className="restaurants">
-          <h2>Unsere Restaurants</h2>
-          {/* Restaurantfilter */}
-<div className="restaurant-filters">
+  <div className="search-input-wrapper">
+    <span className="search-icon">⌕</span>
 
-  <label className="filter-field">
-    Ort
+    <input
+      type="search"
+      value={suchtext}
+      onChange={(event) => {
+        setSuchtext(event.target.value)
+        setVorschlaegeAnzeigen(true)
+      }}
+      onFocus={() => setVorschlaegeAnzeigen(true)}
+      onBlur={() => setTimeout(
+        () => setVorschlaegeAnzeigen(false), 150
+      )}
+      placeholder="Restaurant oder Ort suchen..."
+    />
+  </div>
+
+  {/* Suchvorschläge */}
+  {vorschlaegeAnzeigen && suchtext.trim() !== '' && (
+    <div className="search-suggestions">
+
+      {suchVorschlaege.length > 0 ? (
+        suchVorschlaege.map((restaurant) => (
+          <button
+            type="button"
+            key={restaurant.id}
+            className="search-suggestion"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => {
+              setSuchtext(restaurant.name)
+              setVorschlaegeAnzeigen(false)
+            }}
+          >
+            <strong>{restaurant.name}</strong>
+            <span>{restaurant.ort}</span>
+          </button>
+        ))
+      ) : (
+        <p>Keine passenden Restaurants gefunden.</p>
+      )}
+
+    </div>
+  )}
+
+  {/* Filter */}
+  <div className="hero-filter-row">
+
+  {/* Ortsfilter mit Standort-Icon */}
+  <div className="hero-filter-control">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      width="22"
+      height="22"
+      aria-hidden="true"
+    >
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+
     <select
+      aria-label="Ort auswählen"
       value={ortFilter}
       onChange={(event) => setOrtFilter(event.target.value)}
     >
@@ -240,11 +364,30 @@ setBestaetigung({
         </option>
       ))}
     </select>
-  </label>
 
-  <label className="filter-field">
-    Küche
+  </div>
+
+
+  {/* Küchenfilter mit Besteck-Icon */}
+  <div className="hero-filter-control">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      width="22"
+      height="22"
+      aria-hidden="true"
+    >
+      <path d="M6 3v6M3 3v5a3 3 0 0 0 6 0V3M6 11v10" />
+      <path d="M16 3v18M16 3c2 2 3 4 3 6s-1 3-3 3" />
+    </svg>
+
     <select
+      aria-label="Küche auswählen"
       value={kuecheFilter}
       onChange={(event) => setKuecheFilter(event.target.value)}
     >
@@ -256,18 +399,42 @@ setBestaetigung({
         </option>
       ))}
     </select>
-  </label>
 
-  <label className="filter-checkbox">
+  </div>
+
+
+  {/* Vegetarischer Filter */}
+  <label className="hero-filter-vegetarian">
     <input
       type="checkbox"
       checked={nurVegetarisch}
       onChange={(event) => setNurVegetarisch(event.target.checked)}
     />
-    Vegetarische Gerichte verfügbar
+    Vegetarisch
   </label>
 
+
+  {/* Suchen */}
+  <button
+    type="button"
+    className="hero-search-button"
+    onClick={() => {
+      setVorschlaegeAnzeigen(false)
+      document.getElementById('restaurants')?.scrollIntoView({
+        behavior: 'smooth'
+      })
+    }}
+  >
+    Suchen
+  </button>
+
 </div>
+</div>
+        </section>
+
+        <section id="restaurants" className="restaurants">
+          <h2>Unsere Restaurants</h2>
+         
 
           {laden && <p>Restaurants werden geladen ...</p>}
 
@@ -295,7 +462,14 @@ setBestaetigung({
                     />
                   )}
 
-                  <h3>{restaurant.name}</h3>
+                  <h3>
+  <Link
+    to={`/restaurant/${getRestaurantSlug(restaurant)}`}
+    className="restaurant-title-link"
+  >
+    {restaurant.name}
+  </Link>
+</h3>
 
                   <p>Ort: {restaurant.ort}</p>
 
@@ -344,26 +518,30 @@ setBestaetigung({
                 >
 
                   <label>
-                    Datum
-                    <input
-                      type="date"
-                      name="datum"
-                      value={formular.datum}
-                      onChange={formularAendern}
-                      required
-                    />
-                  </label>
+  Datum
+  <input
+    ref={datumInputRef}
+    type="date"
+    name="datum"
+    value={formular.datum}
+    onChange={formularAendern}
+    onClick={() => pickerOeffnen(datumInputRef)}
+    required
+  />
+</label>
 
                   <label>
-                    Uhrzeit
-                    <input
-                      type="time"
-                      name="uhrzeit"
-                      value={formular.uhrzeit}
-                      onChange={formularAendern}
-                      required
-                    />
-                  </label>
+  Uhrzeit
+  <input
+    ref={uhrzeitInputRef}
+    type="time"
+    name="uhrzeit"
+    value={formular.uhrzeit}
+    onChange={formularAendern}
+    onClick={() => pickerOeffnen(uhrzeitInputRef)}
+    required
+  />
+</label>
 
                   <label>
                     Anzahl Gäste
@@ -496,6 +674,10 @@ function App() {
     <Routes>
       <Route path="/" element={<Startseite />} />
       <Route path="/about" element={<About />} />
+      <Route
+        path="/restaurant/:slug"
+        element={<RestaurantDetail />}
+      />
       <Route path="/login" element={<Login />} />
       <Route path="/admin" element={<Admin />} />
     </Routes>
