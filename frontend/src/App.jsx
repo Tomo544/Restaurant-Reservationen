@@ -4,6 +4,7 @@ import { Routes, Route, Link } from 'react-router-dom'
 import Login from './Login.jsx'
 import Admin from './Admin.jsx'
 import './App.css'
+import About from './about.jsx'
 
 function Startseite() {
   const [restaurants, setRestaurants] = useState([])
@@ -200,7 +201,7 @@ setBestaetigung({
 
         <nav>
           <a href="#restaurants">Restaurants</a>
-          <a href="#about">Über uns</a>
+          <Link to="/about">Über uns</Link>
           <Link to="/login">Restaurant-Login</Link>
         </nav>
       </header>
@@ -320,6 +321,7 @@ setBestaetigung({
           )}
         </section>
 
+        
         {ausgewaehltesRestaurant && (
           <section
             className="reservation-section"
@@ -493,6 +495,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Startseite />} />
+      <Route path="/about" element={<About />} />
       <Route path="/login" element={<Login />} />
       <Route path="/admin" element={<Admin />} />
     </Routes>
